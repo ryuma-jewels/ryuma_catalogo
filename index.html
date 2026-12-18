@@ -7923,9 +7923,11 @@ if ('scrollRestoration' in history) {
       if (backTrapArmed) return;
       backTrapArmed = true;
       backTrapPush();
+      ['pointerup', 'touchend', 'click', 'keydown'].forEach(evt =>
+        window.removeEventListener(evt, armBackTrap, true));
     }
 
-    ['pointerdown', 'touchstart', 'keydown'].forEach(evt =>
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(evt =>
       window.addEventListener(evt, armBackTrap, { once: true, capture: true, passive: true }));
 
     window.addEventListener('popstate', () => {
