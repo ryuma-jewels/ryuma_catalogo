@@ -7957,14 +7957,12 @@ if ('scrollRestoration' in history) {
         return;
       }
 
-      if (Date.now() - lastBackAt < 2500) {
+      backTrapPush();
+      openConfirmDialog('Vuoi uscire?', 'Se esci, la configurazione in corso non salvata andrà persa. Premi Conferma per uscire.', () => {
         backTrapArmed = false;
         history.back();
-        return;
-      }
-      lastBackAt = Date.now();
-      showToast('Premi di nuovo Indietro per uscire');
-      backTrapPush();
+        setTimeout(() => { try { window.close(); } catch (e) {} }, 400);
+      });
     });
 
     /* Avviso prima di chiudere/ricaricare la pagina (solo catalogo cliente) */
