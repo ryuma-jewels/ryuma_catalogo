@@ -316,7 +316,7 @@ button:hover>.x-icon{color:#f87171}
 
   <!-- Notifica Toast -->
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[120] pointer-events-none transition-all duration-200 opacity-0 translate-y-2">
-    <div id="toast-text" class="px-4 py-1.5 rounded-full bg-amber-400 text-zinc-950 text-sm font-bold shadow-2xl whitespace-nowrap">Configurazione azzerata</div>
+    <div id="toast-text" class="px-4 py-1.5 rounded-full bg-amber-400 text-zinc-950 text-sm font-bold shadow-2xl whitespace-nowrap">File salvato nella cartella scelta</div>
   </div>
 
   <!-- =====================================================================
@@ -352,7 +352,7 @@ button:hover>.x-icon{color:#f87171}
 
     <!-- Navigazione categorie catalogo -->
     <nav id="client-nav" aria-label="Sezioni catalogo" class="max-w-5xl mx-auto px-3 sm:px-5 pb-1.5 border-t border-zinc-800/80 pt-1.5 hidden">
-      <div id="client-nav-tabs-grid" class="hdr-scroll hdr-tabs"><button type="button" id="nav-tab-bracciali" data-tab="bracciali" onclick="selectTab('bracciali')" class="nav-tab hdr-tab ">Bracciali</button><button type="button" id="nav-tab-collane" data-tab="collane" onclick="selectTab('collane')" class="nav-tab hdr-tab ">Collane</button><button type="button" id="nav-tab-set" data-tab="set" onclick="selectTab('set')" class="nav-tab hdr-tab ">Set Coordinati</button><button type="button" id="nav-tab-personalizzati" data-tab="personalizzati" onclick="selectTab('personalizzati')" class="nav-tab hdr-tab is-active">Configuratore</button><button type="button" id="nav-tab-materiali" data-tab="materiali" onclick="selectTab('materiali')" class="nav-tab hdr-tab ">Componenti</button></div>
+      <div id="client-nav-tabs-grid" class="hdr-scroll hdr-tabs"><button type="button" id="nav-tab-bracciali" data-tab="bracciali" onclick="selectTab('bracciali')" class="nav-tab hdr-tab is-active">Bracciali</button><button type="button" id="nav-tab-collane" data-tab="collane" onclick="selectTab('collane')" class="nav-tab hdr-tab ">Collane</button><button type="button" id="nav-tab-set" data-tab="set" onclick="selectTab('set')" class="nav-tab hdr-tab ">Set Coordinati</button><button type="button" id="nav-tab-personalizzati" data-tab="personalizzati" onclick="selectTab('personalizzati')" class="nav-tab hdr-tab ">Configuratore</button><button type="button" id="nav-tab-materiali" data-tab="materiali" onclick="selectTab('materiali')" class="nav-tab hdr-tab ">Componenti</button></div>
 
       <!-- Barra sottocategorie ancorata direttamente sotto le schede -->
       <div id="header-subcats-bracciali" class="hdr-series hdr-scroll mt-1.5 hidden"><button type="button" onclick="selectSubcat('bracciali', 'br_sub_mxhi5vbl')" class="py-1 px-1.5 rounded-lg text-xs font-bold text-center truncate border transition bg-amber-400/20 text-amber-300 border-amber-400">Serie Duo 6mm</button><button type="button" onclick="selectSubcat('bracciali', 'br_pietre')" class="py-1 px-1.5 rounded-lg text-xs font-bold text-center truncate border transition bg-zinc-900/90 text-slate-300 border-zinc-800 hover:border-zinc-700 hover:text-white">Serie Mono 6mm</button><button type="button" onclick="selectSubcat('bracciali', 'br_corteccia')" class="py-1 px-1.5 rounded-lg text-xs font-bold text-center truncate border transition bg-zinc-900/90 text-slate-300 border-zinc-800 hover:border-zinc-700 hover:text-white">Serie Mono 8mm</button><button type="button" onclick="selectSubcat('bracciali', 'br_sub_mxhjjc80')" class="py-1 px-1.5 rounded-lg text-xs font-bold text-center truncate border transition bg-zinc-900/90 text-slate-300 border-zinc-800 hover:border-zinc-700 hover:text-white">Serie Duo 8mm</button><button type="button" onclick="selectSubcat('bracciali', 'br_gessato')" class="py-1 px-1.5 rounded-lg text-xs font-bold text-center truncate border transition bg-zinc-900/90 text-slate-300 border-zinc-800 hover:border-zinc-700 hover:text-white">Serie Snake</button><button type="button" onclick="selectSubcat('bracciali', 'br_acciaio')" class="py-1 px-1.5 rounded-lg text-xs font-bold text-center truncate border transition bg-zinc-900/90 text-slate-300 border-zinc-800 hover:border-zinc-700 hover:text-white">Serie Metal</button></div>
@@ -444,7 +444,7 @@ button:hover>.x-icon{color:#f87171}
        CONTENUTO PRINCIPALE CATALOGO CLIENTE
        ===================================================================== -->
   <main id="client-main" class="flex-1 max-w-5xl mx-auto w-full px-3 sm:px-5 pt-3 pb-12 space-y-5 hidden">
-    <section id="panel-bracciali" class="space-y-4 animate-panel hidden">
+    <section id="panel-bracciali" class="space-y-4 animate-panel">
       <div id="grid-bracciali" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       <div id="series-explore-bracciali"></div>
     </section>
@@ -458,7 +458,7 @@ button:hover>.x-icon{color:#f87171}
       <div id="grid-set" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
     </section>
 
-    <section id="panel-personalizzati" class="space-y-5 animate-panel">
+    <section id="panel-personalizzati" class="space-y-5 animate-panel hidden">
       <div class="max-w-3xl mx-auto rounded-2xl bg-zinc-900 border border-zinc-800 p-4 sm:p-6 space-y-5">
         <div class="border-b border-zinc-800 pb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 id="custom-section-heading" class="text-xl sm:text-2xl font-bold text-white">Configura il tuo gioiello su misura</h2>
@@ -1132,850 +1132,17 @@ button:hover>.x-icon{color:#f87171}
   </div>
 
   <!-- Modale Picker Componenti -->
-  <div id="material-picker-modal" class="fixed inset-0 z-[85] bg-black/90 backdrop-blur-sm overflow-hidden flex items-center justify-center p-2 sm:p-6 hidden">
+  <div id="material-picker-modal" class="fixed inset-0 z-[85] hidden bg-black/90 backdrop-blur-sm overflow-hidden flex items-center justify-center p-2 sm:p-6">
     <div class="relative w-full max-w-lg h-[82dvh] max-h-[680px] flex flex-col overflow-hidden bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl">
       <div class="shrink-0 px-4 sm:px-5 py-2.5 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between gap-2">
-        <h3 id="picker-title" class="text-base font-bold text-amber-400 truncate">Scegli · Pietre naturali</h3>
+        <h3 id="picker-title" class="text-base font-bold text-amber-400 truncate">Scegli componenti</h3>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="picker-add-new-btn" onclick="openMaterialModalFromPicker()" class="btn-role-add px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold transition hidden">+ Nuovo</button>
+          <button type="button" id="picker-add-new-btn" onclick="openMaterialModalFromPicker()" class="btn-role-add px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold transition">+ Nuovo</button>
           <button type="button" onclick="closeMaterialPicker()" class="btn-role-save px-4 py-1.5 rounded-xl border text-xs sm:text-sm font-bold transition">Conferma</button>
         </div>
       </div>
 
-      <div id="picker-materials-list" class="modal-scroll-area flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-2 p-4 sm:p-5"><div class="sticky top-0 z-10 -mt-1 pb-1 bg-zinc-900">
-        <div class="p-2.5 rounded-xl bg-zinc-950 border border-amber-400/40 space-y-1">
-          <p class="text-xs font-bold text-amber-400">Limiti perle · 1 pietra</p>
-          <p class="text-xs text-slate-300">6 mm: 8 / 8 perle</p><p class="text-xs text-slate-300">8 mm: 0 / 5 perle</p>
-          
-        </div>
-      </div>
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Acciaio</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">4 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmumi6r', '4 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmumi6r', '4 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">5 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmumi6r', '5 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmumi6r', '5 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmumi6r', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmumi6r', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Acquamarina Sfaccettata Satinata</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxjx1n7m', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxjx1n7m', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Ametista Ematoide</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxdrf8sv-k6pf', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxdrf8sv-k6pf', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxdrf8sv-k6pf', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxdrf8sv-k6pf', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Ametista Lavanda</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxk377df', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxk377df', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxk377df', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxk377df', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-amber-400 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Apatite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                <span class="block text-[11px] text-slate-400">Oltre i limiti: +0,50 € a perla</span>
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mwyl0g69-ffll', '6 mm', -1)" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">8</span>
-                <button type="button" onclick="changeStoneQty('mat-mwyl0g69-ffll', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                <span class="block text-[11px] text-slate-400">Oltre i limiti: +1 € a perla</span>
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mwyl0g69-ffll', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mwyl0g69-ffll', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Diaspro S. Drago</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxrl9w8p', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxrl9w8p', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Diopside</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mwyl054x-5rt9', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mwyl054x-5rt9', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mwyl054x-5rt9', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mwyl054x-5rt9', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Ematite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">Perla</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmumta2', '', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmumta2', '', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Ematite Sfaccettata</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">4 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmum3oi', '4 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmum3oi', '4 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmum3oi', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmum3oi', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxmum3oi', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxmum3oi', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Giada Nefrite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">4 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584590489', '4 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584590489', '4 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584590489', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584590489', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584590489', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584590489', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Granato</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584601785', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584601785', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584601785', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584601785', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Howlite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584546014', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584546014', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584546014', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584546014', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Labradorite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxhi9sq1-dw6z', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxhi9sq1-dw6z', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxhi9sq1-dw6z', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxhi9sq1-dw6z', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Larvikite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584707025', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584707025', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584707025', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584707025', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Malachite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                <span class="block text-[11px] text-slate-400">Oltre i limiti: +0,50 € a perla</span>
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584718209', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584718209', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                <span class="block text-[11px] text-slate-400">Oltre i limiti: +1 € a perla</span>
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584718209', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584718209', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Occhio Di Tigre</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584679425', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584679425', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584679425', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584679425', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Onice Lucido</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">4 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584690913', '4 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584690913', '4 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584690913', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584690913', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584690913', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584690913', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Onice Opaco</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">4 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584653905', '4 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584653905', '4 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584653905', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584653905', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Ossidiana Dorata</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxrl9gd5', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxrl9gd5', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxrl9gd5', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxrl9gd5', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Pietra Lavica</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584666689', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584666689', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584666689', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584666689', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Quarzo Rosa Satinato</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxk37nir', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxk37nir', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-mxk37nir', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-mxk37nir', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        
-          <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">Sodalite</p>
-                
-              </div>
-            </div>
-            <div class="space-y-2 pt-1 border-t border-zinc-800/80">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">6 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584639105', '6 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584639105', '6 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs sm:text-sm font-bold text-slate-200">8 mm</span>
-                
-                
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="changeStoneQty('mat-1795584639105', '8 mm', -1)" disabled="" aria-label="Diminuisci" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">−</button>
-                <span class="w-9 text-center text-sm font-bold text-white">0</span>
-                <button type="button" onclick="changeStoneQty('mat-1795584639105', '8 mm', 1)" aria-label="Aumenta" class="w-8 h-8 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-base font-bold leading-none hover:border-amber-400/70 transition disabled:opacity-40 disabled:cursor-not-allowed">+</button>
-              </div>
-            </div>
-          </div>
-          </div>
-        </div>
+      <div id="picker-materials-list" class="modal-scroll-area flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-2 p-4 sm:p-5"></div>
     </div>
   </div>
 
@@ -2072,8 +1239,8 @@ button:hover>.x-icon{color:#f87171}
   <!-- Dialogo Conferma -->
   <div id="confirm-dialog" class="fixed inset-0 z-[105] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 hidden">
     <div class="w-full max-w-sm rounded-2xl bg-zinc-900 border border-zinc-800 p-5 shadow-2xl space-y-4">
-      <h4 id="confirm-dialog-title" class="text-base sm:text-lg font-bold text-white">Costi aggiuntivi</h4>
-      <p id="confirm-dialog-msg" class="text-sm text-slate-300 leading-relaxed">Hai raggiunto il limite di perle incluso per questa configurazione. Se continui, verranno applicati costi aggiuntivi (Apatite 6 mm: +0,50 € per ogni perla in più). Vuoi continuare?</p>
+      <h4 id="confirm-dialog-title" class="text-base sm:text-lg font-bold text-white">Conferma azione</h4>
+      <p id="confirm-dialog-msg" class="text-sm text-slate-300 leading-relaxed">Vuoi procedere?</p>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeConfirmDialog()" class="btn-role-neutral px-4 py-1.5 rounded-xl border text-xs sm:text-sm font-bold">Annulla</button>
         <button type="button" id="confirm-dialog-ok" class="btn-role-delete px-4 py-1.5 rounded-xl border text-xs sm:text-sm font-bold">Conferma</button>
@@ -5457,6 +4624,7 @@ if ('scrollRestoration' in history) {
     }
 
     function goHome() {
+      if (currentView !== 'home') navPush();
       const wasEditing = getCurrentMode() !== 'CLIENT' && editMode;
       currentView = 'home';
       if (wasEditing) {
@@ -5470,6 +4638,7 @@ if ('scrollRestoration' in history) {
     }
 
     function selectTab(tab) {
+      if (!(currentView === 'section' && activeTab === tab)) navPush();
       const wasEditing = getCurrentMode() !== 'CLIENT' && editMode;
       if (wasEditing) {
         editMode = false;
@@ -8699,6 +7868,122 @@ if ('scrollRestoration' in history) {
     ['saveHighlightFromModal', 'saveMaterialFromModal'].forEach(name => {
       const original = window[name];
       if (typeof original === 'function') window[name] = function (...args) { return keepScroll(() => original.apply(this, args)); };
+    });
+
+
+    /* =========================================================================
+       TASTO INDIETRO DEL TELEFONO
+       Indietro chiude la finestra aperta; se non ce ne sono, torna alla
+       sezione precedente; dalla Home chiede una seconda pressione per uscire.
+       ========================================================================= */
+    const navStack = [];
+    let navRestoring = false;
+    let backTrapArmed = false;
+    let lastBackAt = 0;
+
+    function navPush() {
+      if (navRestoring) return;
+      navStack.push({ view: currentView, tab: activeTab });
+      if (navStack.length > 30) navStack.shift();
+    }
+
+    const BACK_OVERLAYS = {
+      'confirm-dialog': () => closeConfirmDialog(),
+      'duplicate-name-dialog': () => closeDuplicateNameDialog(),
+      'lightbox-modal': () => closeLightbox(),
+      'material-modal': () => closeMaterialModal(),
+      'material-picker-modal': () => closeMaterialPicker(),
+      'rename-subcat-modal': () => closeRenameSubcatModal(),
+      'move-mat-modal': () => closeMoveMaterialModal(),
+      'move-item-modal': () => closeMoveItemModal(),
+      'set-price-modal': () => closeSetPriceModal(),
+      'cart-modal': () => closeCartModal(),
+      'highlight-modal': () => closeHighlightModal(),
+      'item-modal': () => closeItemModal(),
+      'detail-modal': () => closeDetailModal()
+    };
+
+    function topOpenOverlay() {
+      let best = null;
+      let bestZ = -1;
+      Object.keys(BACK_OVERLAYS).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return;
+        const z = parseInt(getComputedStyle(el).zIndex, 10) || 0;
+        if (z >= bestZ) { bestZ = z; best = id; }
+      });
+      return best;
+    }
+
+    function backTrapPush() {
+      try { history.pushState({ rjTrap: true }, ''); } catch (e) {}
+    }
+
+    function armBackTrap() {
+      if (backTrapArmed) return;
+      backTrapArmed = true;
+      backTrapPush();
+    }
+
+    ['pointerdown', 'touchstart', 'keydown'].forEach(evt =>
+      window.addEventListener(evt, armBackTrap, { once: true, capture: true, passive: true }));
+
+    window.addEventListener('popstate', () => {
+      if (!backTrapArmed) return;
+
+      const top = topOpenOverlay();
+      if (top) {
+        try { BACK_OVERLAYS[top](); } catch (e) {}
+        const el = document.getElementById(top);
+        if (el) el.classList.add('hidden');
+        backTrapPush();
+        return;
+      }
+
+      if (navStack.length) {
+        const prev = navStack.pop();
+        navRestoring = true;
+        try {
+          if (prev.view === 'home') goHome(); else selectTab(prev.tab);
+        } finally { navRestoring = false; }
+        backTrapPush();
+        return;
+      }
+
+      if (currentView !== 'home') {
+        navRestoring = true;
+        try { goHome(); } finally { navRestoring = false; }
+        backTrapPush();
+        return;
+      }
+
+      if (Date.now() - lastBackAt < 2500) {
+        backTrapArmed = false;
+        history.back();
+        return;
+      }
+      lastBackAt = Date.now();
+      showToast('Premi di nuovo Indietro per uscire');
+      backTrapPush();
+    });
+
+    /* Avviso prima di chiudere/ricaricare la pagina (solo catalogo cliente) */
+    function customPieceHasContent(p) {
+      return Boolean(p && ((p.size || '').trim() || p.cavettoId || p.catenaId ||
+        (p.components && p.components.length) || (p.notes || '').trim()));
+    }
+
+    function hasUnsavedClientWork() {
+      if (Array.isArray(cart) && cart.length) return true;
+      return customPieceHasContent(customState.single) ||
+        customPieceHasContent(customState.setPages.bracelet) ||
+        customPieceHasContent(customState.setPages.necklace);
+    }
+
+    window.addEventListener('beforeunload', e => {
+      if (getCurrentMode() !== 'CLIENT') return;
+      e.preventDefault();
+      e.returnValue = '';
     });
 
     document.addEventListener('DOMContentLoaded', () => {
