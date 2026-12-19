@@ -7915,30 +7915,40 @@ if ('scrollRestoration' in history) {
       return best;
     }
 
-    function backTrapPush() {
-      try { history.pushState({ rjTrap: true }, ''); } catch (e) {}
+    /* Cronologia: [base, trappola]. La trappola viene creata una sola volta, con un
+       tocco vero. Quando Indietro la consuma, dopo l'azione si torna avanti sulla
+       stessa voce (history.forward) invece di crearne una nuova: così non serve
+       un nuovo tocco e il browser non può saltarla. */
+    let ignorePops = 0;
+    let waitingExitDialog = false;
+
+    function backTrapReturn() {
+      ignorePops++;
+      try { history.forward(); } catch (e) { ignorePops--; }
     }
 
     function armBackTrap() {
       if (backTrapArmed) return;
       backTrapArmed = true;
-      backTrapPush();
+      try { history.pushState({ rjTrap: true }, ''); } catch (e) { backTrapArmed = false; }
       ['pointerup', 'touchend', 'click', 'keydown'].forEach(evt =>
         window.removeEventListener(evt, armBackTrap, true));
     }
 
     ['pointerup', 'touchend', 'click', 'keydown'].forEach(evt =>
-      window.addEventListener(evt, armBackTrap, { once: true, capture: true, passive: true }));
+      window.addEventListener(evt, armBackTrap, { capture: true, passive: true }));
 
     window.addEventListener('popstate', () => {
       if (!backTrapArmed) return;
+      if (ignorePops > 0) { ignorePops--; return; }
+      if (history.state && history.state.rjTrap) return;
 
       const top = topOpenOverlay();
       if (top) {
         try { BACK_OVERLAYS[top](); } catch (e) {}
         const el = document.getElementById(top);
         if (el) el.classList.add('hidden');
-        backTrapPush();
+        backTrapReturn();
         return;
       }
 
@@ -7948,24 +7958,37 @@ if ('scrollRestoration' in history) {
         try {
           if (prev.view === 'home') goHome(); else selectTab(prev.tab);
         } finally { navRestoring = false; }
-        backTrapPush();
+        backTrapReturn();
         return;
       }
 
       if (currentView !== 'home') {
         navRestoring = true;
         try { goHome(); } finally { navRestoring = false; }
-        backTrapPush();
+        backTrapReturn();
         return;
       }
 
-      backTrapPush();
-      openConfirmDialog('Vuoi uscire?', 'Se esci, la configurazione in corso non salvata andrà persa. Premi Conferma per uscire.', () => {
+      /* Home: restiamo sulla voce base. Un altro Indietro esce subito; Annulla rimette la protezione. */
+      waitingExitDialog = true;
+      openConfirmDialog('Vuoi uscire?', 'Se esci, la configurazione in corso non salvata andrà persa. Per uscire premi Conferma, poi Indietro.', () => {
+        waitingExitDialog = false;
         backTrapArmed = false;
-        history.back();
-        setTimeout(() => { try { window.close(); } catch (e) {} }, 400);
+        try { window.close(); } catch (e) {}
+        showToast('Premi Indietro per uscire');
       });
     });
+
+    (function watchExitDialog() {
+      const dlg = document.getElementById('confirm-dialog');
+      if (!dlg) return;
+      new MutationObserver(() => {
+        if (waitingExitDialog && dlg.classList.contains('hidden')) {
+          waitingExitDialog = false;
+          backTrapReturn();
+        }
+      }).observe(dlg, { attributes: true, attributeFilter: ['class'] });
+    })();
 
     /* Avviso prima di chiudere/ricaricare la pagina (solo catalogo cliente) */
     function customPieceHasContent(p) {
